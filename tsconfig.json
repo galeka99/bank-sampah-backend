@@ -1,0 +1,22 @@
+{
+  "include": [
+    "./app/**/*",
+    "./prisma/**/*",
+  ],
+  "exclude": [],
+  "compilerOptions": {
+    "moduleResolution": "nodenext",
+    "module": "NodeNext",
+    "rootDir": "./",
+    "outDir": "./build",
+    "allowJs": true,
+    "resolveJsonModule": true,
+    "types": [
+      "./types/fastify.d.ts"
+    ],
+    "paths": {
+      "@/*": ["./app/*.js"],
+      "@db/*": ["./prisma/*.js"]
+    }
+  },
+}
