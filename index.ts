@@ -1,6 +1,6 @@
 import Fastify from 'fastify'
 import routes from '@/routes/index'
-import AppConfig from '@/config/app'
+import AppConfig from '@/configs/app'
 import FastifyUtil from '@/utils/fastify'
 import Logger from '@/utils/logger'
 
@@ -29,6 +29,7 @@ const fastify = Fastify({
     await FastifyUtil.registerCors(fastify)
     await FastifyUtil.registerRateLimit(fastify)
     await FastifyUtil.registerMultipart(fastify)
+    await FastifyUtil.registerJwt(fastify)
 
     FastifyUtil.multipartTransformer(fastify)
 

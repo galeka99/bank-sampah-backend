@@ -1,4 +1,4 @@
-model User {
+model Admin {
   id        Int      @id @default(autoincrement())
   name      String
   username  String   @unique
@@ -6,5 +6,5 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
 
-  @@map("users")
+  @@map("admins")
 }

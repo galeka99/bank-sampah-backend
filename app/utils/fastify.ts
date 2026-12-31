@@ -1,9 +1,9 @@
 import AppException from '@/exceptions/app_exception'
-import ErrorCodes from '@/exceptions/error_codes'
 import fastifyCors from '@fastify/cors'
 import fastifyHelmet from '@fastify/helmet'
 import fastifyMultipart from '@fastify/multipart'
 import fastifyRateLimit from '@fastify/rate-limit'
+import fastifyJwt from '@fastify/jwt'
 import {
   DoneFuncWithErrOrRes,
   FastifyError,
@@ -12,7 +12,7 @@ import {
   FastifyRequest,
 } from 'fastify'
 import { ContentTypeParserDoneFunction } from 'fastify/types/content-type-parser.js'
-import AppConfig from '@/config/app'
+import AppConfig from '@/configs/app'
 import Logger from '@/utils/logger'
 
 const FastifyUtil = {
@@ -139,7 +139,6 @@ const FastifyUtil = {
         } catch (_) {
           const err = new AppException(
             400,
-            ErrorCodes.PARSING_ERROR,
             'Error while parsing JSON request body'
           )
           done(err, null)
@@ -194,6 +193,22 @@ const FastifyUtil = {
       attachFieldsToBody: true,
       limits: {
         fileSize: 4096000,
+      },
+    })
+  },
+
+  registerJwt: (app: FastifyInstance) => {
+    return app.register(fastifyJwt, {
+      secret: {
+        private: Buffer.from(AppConfig.jwt.privateKey, 'base64').toString('utf8'),
+        public: Buffer.from(AppConfig.jwt.publicKey, 'base64').toString('utf8'),
+      },
+      sign: {
+        algorithm: 'RS256',
+        expiresIn: '1d',
+      },
+      verify: {
+        algorithms: ['RS256'],
       },
     })
   },

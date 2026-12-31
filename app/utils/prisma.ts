@@ -1,5 +1,4 @@
 import AppException from '@/exceptions/app_exception'
-import ErrorCodes from '@/exceptions/error_codes'
 import { FastifyRequest } from 'fastify'
 import moment from 'moment'
 
@@ -31,7 +30,6 @@ const PrismaUtil = {
     ) {
       throw new AppException(
         400,
-        ErrorCodes.BAD_REQUEST,
         'Invalid filter queries'
       )
     }

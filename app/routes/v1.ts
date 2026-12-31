@@ -1,7 +1,7 @@
 import { FastifyInstance } from 'fastify'
 
-import UserRoutes from '@/modules/user/user.route'
+import AdminRoutes from '@/modules/admin/admin.route'
 
 export default function (app: FastifyInstance) {
-  app.register(UserRoutes, { prefix: '/user' })
+  app.register(AdminRoutes, { prefix: '/admin' })
 }
