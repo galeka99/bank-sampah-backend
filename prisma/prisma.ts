@@ -4,14 +4,9 @@ import dotenv from 'dotenv'
 
 dotenv.config()
 
-type PaginateArgs<T> = {
+type PaginateArgs<T> = Omit<Prisma.Args<T, 'findMany'>, 'skip' | 'take' | 'cursor'> & {
   page?: number
   limit?: number
-  where?: Prisma.Enumerable<T> | any
-  select?: Prisma.Enumerable<T> | any
-  include?: Prisma.Enumerable<T> | any
-  omit?: Prisma.Enumerable<T> | any
-  orderBy?: Prisma.Enumerable<T> | any
 }
 
 type PaginateResult<T> = {
@@ -28,28 +23,19 @@ const adapter = new PrismaPg({ connectionString })
 const db = (new PrismaClient({ adapter })).$extends({
   model: {
     $allModels: {
-      async paginate<T>(this: any, { page = 1, limit = 25, where = {}, select = null, include = null, omit = null, orderBy = { id: 'desc' } }: PaginateArgs<T>): Promise<PaginateResult<T>> {
+      async paginate<T, A extends PaginateArgs<T>>(this: T, { page = 1, limit = 25, ...args }: A): Promise<PaginateResult<Prisma.Result<T, A, 'findMany'>[number]>> {
+        const context = Prisma.getExtensionContext(this) as any
+        const queryArgs = args as Record<string, any>
         const skip = (page - 1) * limit
-        const options = {
-          where,
-          omit: undefined,
-          orderBy,
-          skip,
-          take: limit,
-          select: undefined,
-          include: undefined,
-        }
-
-        if (select) {
-          options.select = select
-        } else {
-          options.omit = omit
-          options.include = include
-        }
 
         const [data, total] = await Promise.all([
-          this.findMany(options),
-          this.count({ where }),
+          context.findMany({
+            ...args,
+            orderBy: queryArgs.orderBy ?? { id: 'desc' },
+            skip,
+            take: limit,
+          }),
+          context.count({ where: queryArgs.where }),
         ])
 
         const totalPage = Math.ceil(total / limit)

@@ -2,8 +2,8 @@ import AppException from '@/exceptions/app_exception'
 import { FastifyRequest } from 'fastify'
 import moment from 'moment'
 
-const PrismaUtil = {
-  buildQuery: function (request: FastifyRequest, allowedFields: string[] = []) {
+const Pagination = {
+  build: <T>(request: FastifyRequest, allowedFields: string[] = []) => {
     const {
       filterKeys = '',
       filterOperators = '',
@@ -78,10 +78,6 @@ const PrismaUtil = {
       }
     })
 
-    return filter['OR'] || filter
-  },
-
-  buildOrder: function (request: FastifyRequest) {
     const { orderBy = '' } = request.query as any
     const orders: string[] = orderBy.split(',')
     const orderQuery: any = {
@@ -97,8 +93,11 @@ const PrismaUtil = {
       }
     }
 
-    return orderQuery
+    return {
+      where: filter['OR'] ?? filter as any,
+      orderBy: orderQuery as any,
+    }
   },
 }
 
-export default PrismaUtil
+export default Pagination
