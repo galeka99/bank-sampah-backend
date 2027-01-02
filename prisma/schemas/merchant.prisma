@@ -1,0 +1,17 @@
+model Merchant {
+  id         Int      @id @default(autoincrement())
+  name       String
+  username   String   @unique
+  password   String
+  phone      String?
+  address    String?
+  mapsUrl    String?
+  districtId Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @default(now()) @updatedAt
+
+  district District @relation(fields: [districtId], references: [id], onUpdate: NoAction, onDelete: Restrict)
+
+  @@index([username])
+  @@map("merchants")
+}

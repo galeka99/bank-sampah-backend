@@ -20,7 +20,7 @@ const AdminService = {
       throw new AppException(400, 'Kata sandi salah')
     }
 
-    const token = jwt.sign({ id: admin.id })
+    const token = jwt.sign({ id: admin.id, admin: true })
 
     return token
   },

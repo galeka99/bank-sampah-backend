@@ -1,9 +1,10 @@
-import { Admin } from '@prisma/client'
+import { Admin, Merchant } from '@prisma/client'
 import 'fastify'
 
 declare module 'fastify' {
   interface FastifyRequest {
     admin?: Omit<Admin, 'password'> | null | undefined
+    merchant?: Omit<Merchant, 'password'> | null | undefined
   }
 
   interface FastifyReply {
