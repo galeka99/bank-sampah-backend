@@ -6,5 +6,6 @@ model Admin {
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
 
+  @@index([username])
   @@map("admins")
 }

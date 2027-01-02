@@ -1,13 +1,9 @@
-import { Prisma } from '@prisma/client'
+import { Admin } from '@prisma/client'
 import 'fastify'
 
 declare module 'fastify' {
   interface FastifyRequest {
-    admin?: Prisma.AdminGetPayload<{
-      omit: {
-        password: true,
-      },
-    }> | null | undefined
+    admin?: Omit<Admin, 'password'> | null | undefined
   }
 
   interface FastifyReply {

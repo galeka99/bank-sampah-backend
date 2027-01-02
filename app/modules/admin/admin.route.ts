@@ -5,16 +5,18 @@ import AdminSchema from '@/modules/admin/admin.schema'
 import AdminController from '@/modules/admin/admin.controller'
 
 export default function (app: FastifyInstance) {
-  app.post<{ Body: AdminLoginBody }>(
-    '/login',
-    { schema: AdminSchema.login },
-    AdminController.login,
-  )
-  app.get(
-    '/self',
-    { preHandler: AuthMiddleware.admin },
-    AdminController.self,
-  )
+  app.register(function (app: FastifyInstance) {
+    app.get(
+      '/',
+      { preHandler: AuthMiddleware.admin },
+      AdminController.self,
+    )
+    app.post<{ Body: AdminLoginBody }>(
+      '/',
+      { schema: AdminSchema.login },
+      AdminController.login,
+    )
+  }, { prefix: '/auth' })
 
   app.get<{ Querystring: ListAdminQuery }>(
     '/',
