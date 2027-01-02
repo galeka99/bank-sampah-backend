@@ -214,7 +214,7 @@ const UserService = {
       throw new AppException(404, 'Merchant tidak ditemukan')
     }
 
-    await db.admin.delete({
+    await db.merchant.delete({
       where: {
         id: merchant.id,
       },
